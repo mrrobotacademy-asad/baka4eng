@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Robot Academy - Programming & AI Training</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Fira+Code:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --text-color: #c9d1d9;
+            --accent-color: #58a6ff;
+            --success-color: #2ea44f;
+            --danger-color: #f85149;
+            --warning-color: #f0883e;
+            --border-color: #30363d;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo {
+            max-width: 120px;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            margin: 10px 0 5px 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.3s, opacity 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn:disabled {
+            background-color: #21262d;
+            color: #8b949e;
+            cursor: not-allowed;
+        }
+
+        .btn-youtube {
+            background-color: #ff0000;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+        }
+
+        .btn-check {
+            background-color: #8957e5;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .timer-box {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: var(--warning-color);
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-family: 'Fira Code', monospace;
+            z-index: 1000;
+        }
+
+        pre,
+        .code-editor {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 6px;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Fira Code', monospace;
+            overflow-x: auto;
+            color: #ff7b72;
+        }
+
+        .editor-container {
+            margin: 20px 0;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .editor-header {
+            background-color: #1f242c;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .code-editor {
+            width: 100%;
+            height: 140px;
+            background-color: #0d1117;
+            color: #79c0ff;
+            border: none;
+            resize: vertical;
+            box-sizing: border-box;
+            font-size: 1rem;
+            line-height: 1.5;
+            padding: 15px;
+        }
+
+        .code-editor:focus {
+            outline: none;
+        }
+
+        .console-output {
+            background-color: #05070a;
+            border-top: 1px solid var(--border-color);
+            padding: 15px;
+            font-family: 'Fira Code', monospace;
+            direction: ltr;
+            text-align: left;
+            min-height: 50px;
+            color: #58a6ff;
+            white-space: pre-wrap;
+        }
+
+        .console-title {
+            font-size: 0.8rem;
+            color: #8b949e;
+            margin-bottom: 5px;
+            font-family: 'Cairo', sans-serif;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .badge {
+            background-color: #21262d;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .info-block {
+            margin: 15px 0;
+            padding: 10px 15px;
+            border-left: 4px solid var(--accent-color);
+            background-color: rgba(88, 166, 255, 0.1);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .info-block.mistake {
+            border-left-color: var(--danger-color);
+            background-color: rgba(248, 81, 73, 0.1);
+        }
+
+        .info-block.challenge {
+            border-left-color: var(--warning-color);
+            background-color: rgba(240, 136, 62, 0.1);
+        }
+
+        .breakdown-list {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .breakdown-list li {
+            margin-bottom: 5px;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .option-item {
+            margin-bottom: 12px;
+            background-color: var(--bg-color);
+            padding: 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .option-item:hover {
+            background-color: #1f242c;
+        }
+
+        .option-item input {
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .option-item.correct {
+            background-color: rgba(46, 164, 79, 0.15) !important;
+            border-color: var(--success-color) !important;
+        }
+
+        .option-item.wrong {
+            background-color: rgba(248, 81, 73, 0.15) !important;
+            border-color: var(--danger-color) !important;
+        }
+
+        .feedback-msg {
+            font-weight: bold;
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .certificate-box {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 8px double var(--accent-color);
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+            color: #fff;
+            margin-top: 20px;
+        }
+
+        .certificate-box h2 {
+            color: #ffd700;
+            font-size: 2.2rem;
+            margin-top: 0;
+        }
+
+        .certificate-box .student-name {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        #quiz-container,
+        #result-container {
+            display: none;
+        }
+
+        .interactive-tab {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .interactive-tab-header {
+            background-color: #1f242c;
+            padding: 12px 15px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .interactive-tab-header:hover {
+            background-color: #282e38;
+        }
+
+        .interactive-tab-content {
+            padding: 15px;
+            background-color: var(--bg-color);
+            display: none;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .interactive-tab.active .interactive-tab-content {
+            display: block;
+        }
+
+        .interactive-tab-header::after {
+            content: '📂';
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+        }
+
+        .interactive-tab.active .interactive-tab-header::after {
+            content: '📂';
+            transform: rotate(90deg);
+        }
+
+        .concept-details {
+            background-color: rgba(88, 166, 255, 0.05);
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border-right: 3px solid var(--accent-color);
+        }
+
+        .concept-details strong {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="timer-box" id="timer-box" style="display: none;">Time Left: <span id="timer-display">60:00</span>
+    </div>
+
+    <header>
+        <img src="https://i.postimg.cc/H8J4gQj6/image.png" alt="Mr. Robot Academy Logo" class="logo">
+        <h1>Mr. Robot Academy</h1>
+        <p>Eng. Andrew Magdy</p>
+        <a href="https://youtube.com/@mrrobotacademy?si=OnsqGekQOfPy-_QL" target="_blank" class="btn btn-youtube">Official YouTube Channel</a>
+    </header>
+
+    <div class="container">
+
+        <section class="card" id="lessons-section">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>📚 Interactive Lecture & Explanation</h2>
+                <span class="badge" id="lesson-progress">Lesson 1 of 40</span>
+            </div>
+
+            <div id="lesson-content-area"></div>
+
+            <div class="nav-controls">
+                <button class="btn" id="prev-lesson-btn" onclick="navigateLesson(-1)">⬅ Previous Lesson</button>
+                <button class="btn" id="next-lesson-btn" onclick="navigateLesson(1)">Next Lesson ➡</button>
+            </div>
+        </section>
+
+        <section id="quiz-setup" class="card">
+            <h2>📝 Comprehensive JavaScript Interactive Quiz (50 Questions)</h2>
+            <p>Please enter your full name.</p>
+            <div class="input-group">
+                <label for="student-name-input">Student Name:</label>
+                <input type="text" id="student-name-input" placeholder="Enter your full name here...">
+            </div>
+            <button class="btn" style="width: 100%; margin: 10px 0;" onclick="startQuiz()">Start Interactive Quiz Now 🚀</button>
+        </section>
+
+        <section id="quiz-container" class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 id="question-title">Current Question:</h2>
+                <span class="badge" id="quiz-progress">Question 1 of 50</span>
+            </div>
+
+            <div id="dynamic-quiz-area"></div>
+
+            <div id="feedback-area"></div>
+
+            <div class="nav-controls">
+                <button class="btn" id="prev-quiz-btn" onclick="navigateQuiz(-1)">Previous</button>
+                <button class="btn btn-check" id="check-ans-btn" onclick="checkCurrentAnswer()">Check Answer 🔍</button>
+                <button class="btn" id="next-quiz-btn" onclick="navigateQuiz(1)">Next</button>
+            </div>
+
+            <button type="button" class="btn"
+                style="background-color: var(--success-color); width: 100%; margin-top: 25px;"
+                onclick="submitQuiz()">Confirm Completion & Submit All Answers ✔</button>
+        </section>
+
+        <section id="result-container" class="card">
+            <h2>🎉 Final Quiz Results</h2>
+            <p id="score-summary"></p>
+
+            <div class="certificate-box" id="certificate">
+                <h2>Official Academy Report</h2>
+                <p>This certifies that the student:</p>
+                <div class="student-name" id="cert-name">Mr. Robot Academy Student</div>
+                <p>has completed the assignments and quiz for <b>JavaScript Fundamentals & Interactive Debugging</b></p>
+                <p id="cert-score">Score: 100%</p>
+                <div style="margin-top: 30px; font-size: 0.9rem; color: #8892b0;">Verified and reviewed programmatically 🤖</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 25px;">
+                <button class="btn btn-whatsapp" onclick="shareToWhatsApp()">Send Report via WhatsApp 📱</button>
+                <button class="btn" style="background-color: #6e7681;" onclick="location.reload()">Retake Quiz & Lessons 🔄</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- LESSONS DATA (FULLY TRANSLATED) ---
+        // All explanations have been expanded for better understanding
+
+        const lessonsData = [{
+            title: "1. What is a Function? ⚙️",
+            level: "Beginner",
+            code: `function greet() {\n  console.log("Hello");\n}\ngreet();`,
+            concept: "A function is a block of code that can be executed whenever needed, instead of repeating the same code over and over. Think of it like a recipe: you write it once and use it every time you want to make that dish.",
+            realWorld: "Like a washing machine's start button — when pressed, it runs a series of steps (fill water, spin, drain) without you having to do each step manually.",
+            breakdown: ["Create the function using the 'function' keyword.", "Place the commands inside curly braces {}.",
+                "Call it by its name followed by () to execute."
+            ],
+            mental: "A function is a box that contains a specific task. Whenever you need that task, open the box and run it.",
+            mistake: "Forgetting to call the function after defining it, so it stays stored without executing.",
+            pro: "Use functions to reduce code duplication and organize your program better.",
+            challenge: "Create a function that prints your name, then call it."
+        }, {
+            title: "2. Calling a Function 📞",
+            level: "Beginner",
+            code: `function hello() {\n  console.log("Hi");\n}\nhello();`,
+            concept: "Defining a function alone doesn't run it; you must call it using its name followed by (). Otherwise, it just stays as a definition in memory.",
+            realWorld: "Writing a phone number in your address book isn't enough — you must actually dial the number.",
+            breakdown: ["Define the function and store commands inside.", "Call it by name: hello().",
+                "Execute the commands inside when called."
+            ],
+            mental: "A function is sleeping until you call it — then it wakes up and does its job.",
+            mistake: "Writing the function name without (), which returns the function definition instead of executing it.",
+            pro: "Always make sure to call the function after defining it, and understand the difference between definition and execution.",
+            challenge: "Call the hello function twice to print 'Hi' twice."
+        }, {
+            title: "3. Function Parameters 🎯",
+            level: "Beginner",
+            code: `function greet(name) {\n  console.log(name);\n}\ngreet("Ali");`,
+            concept: "Parameters are temporary variables inside a function that receive data when you call it, making the function flexible and able to work with different values.",
+            realWorld: "Like writing a person's name on a letter before sending it — each time you write a different name using the same template.",
+            breakdown: ["name is a parameter that acts as a temporary variable.", "The value 'Ali' is passed as an argument when calling.",
+                "The passed value is printed inside the function."
+            ],
+            mental: "Parameters are the doors through which data enters the function — each door receives a specific value.",
+            mistake: "Confusing parameters (defined in the function) with arguments (values passed when calling).",
+            pro: "Choose meaningful parameter names like 'name' instead of 'x' for clarity.",
+            challenge: "Add a parameter called 'age' to the function to print the age along with the name."
+        }, {
+            title: "4. Multiple Parameters 📦",
+            level: "Beginner",
+            code: `function info(name, age) {\n  console.log(name, age);\n}\ninfo("Ali", 20);`,
+            concept: "A function can accept multiple values through multiple parameters, making it capable of processing multiple pieces of data at once.",
+            realWorld: "A registration form that asks for name, age, and email all together.",
+            breakdown: ["First parameter (name) receives the name.", "Second parameter (age) receives the age.",
+                "Both parameters are used inside the function to print the information."
+            ],
+            mental: "Each parameter is an independent slot in the function's form that can be filled with different values.",
+            mistake: "Sending fewer values than required, causing undefined for missing parameters.",
+            pro: "Order parameters logically, with the most important ones first, and specify only as many as needed.",
+            challenge: "Add 'city' as a third parameter and print name, age, and city."
+        }, {
+            title: "5. Return Statement ↩️",
+            level: "Beginner",
+            code: `function sum(a, b) {\n  return a + b;\n}\nconsole.log(sum(3, 4));`,
+            concept: "return is the keyword that sends a value from inside the function back to the outside, so that value can be used elsewhere in the program.",
+            realWorld: "Like a vending machine that takes coins and gives you a product — the function takes inputs and returns outputs.",
+            breakdown: ["Receive data through parameters a and b.", "Calculate the sum inside the function.",
+                "Return the result using return so it can be used."
+            ],
+            mental: "return is the exit door that delivers the final result to whoever called the function.",
+            mistake: "Using console.log instead of return when you need a value that can be stored or processed.",
+            pro: "Use return when you want to use the result in other operations, not just display it.",
+            challenge: "Modify the function to return the product instead of the sum."
+        }, {
+            title: "6. Storing Returned Values 💾",
+            level: "Beginner",
+            code: `function sum(a, b) { return a + b; }\nlet result = sum(2, 3);\nconsole.log(result);`,
+            concept: "The value returned by a function can be stored in a variable, allowing you to use it multiple times or perform additional operations on it.",
+            realWorld: "Receiving a bill from a restaurant and saving it in a file to refer to later instead of calculating it each time.",
+            breakdown: ["Run the function and return a value.", "Receive the value and store it in the 'result' variable.",
+                "Print the stored value or use it anytime."
+            ],
+            mental: "return hands you a ready result, and the variable saves it for you to use whenever you want.",
+            mistake: "Forgetting to save the value when needed, losing the result after the function executes.",
+            pro: "Store returned results in variables to reuse them later.",
+            challenge: "Store the result of sum(5,7) in a variable and print it."
+        }, {
+            title: "7. Difference Between return and console.log",
+            level: "Beginner",
+            code: `function test() {\n  return 5;\n}\nlet val = test();\nconsole.log(val);`,
+            concept: "return sends back a value that can be stored or used in operations, while console.log only displays the value on screen and doesn't return it — each has a completely different role.",
+            realWorld: "A printer shows the paper (printing) but doesn't return it to the system for storage; return is like receiving the product in your hand.",
+            breakdown: ["return sends the value back to the caller.", "console.log displays the value on the console.",
+                "Each has a different use: storage vs. display."
+            ],
+            mental: "Printing is not returning; printing is display, returning is delivery.",
+            mistake: "Assuming that printing (console.log) produces a storable result.",
+            pro: "Return data using return, then print it when needed using console.log.",
+            challenge: "Try using console.log inside the function instead of return and observe the difference."
+        }, {
+            title: "8. Simple Addition Function ➕",
+            level: "Beginner",
+            code: `function add(a, b) {\n  return a + b;\n}\nconsole.log(add(5, 3));`,
+            concept: "Functions are perfect for repetitive operations like addition — write the operation once and use it many times with different values.",
+            realWorld: "A small calculator dedicated to addition; press the button, enter numbers, and get the result.",
+            breakdown: ["Receive two numbers via parameters a and b.", "Add them using the + operator.",
+                "Return the result using return to be used or printed."
+            ],
+            mental: "Every repetitive task can be turned into a function to save time and effort.",
+            mistake: "Forgetting return, which makes the function return undefined.",
+            pro: "Make each function do only one thing (Single Responsibility Principle) for clarity and maintainability.",
+            challenge: "Create a 'subtract' function following the same pattern."
+        }, {
+            title: "9. Multiplication Function ✖️",
+            level: "Beginner",
+            code: `function multiply(a, b) {\n  return a * b;\n}\nconsole.log(multiply(4, 5));`,
+            concept: "Functions can perform any arithmetic or logical operation, and multiplication is a simple example.",
+            realWorld: "A machine that calculates total boxes in a warehouse by multiplying rows by columns.",
+            breakdown: ["Inputs: two numbers a and b.", "Multiplication operation: a * b.",
+                "Return the final result."
+            ],
+            mental: "The function processes the input data and outputs the processed result.",
+            mistake: "Sending strings instead of numbers, leading to unexpected behavior.",
+            pro: "Check the data types sent to the function to avoid errors.",
+            challenge: "Create a 'divide' function."
+        }, {
+            title: "10. Reusing Functions ♻️",
+            level: "Beginner",
+            code: `function add(a, b) { return a + b; }\nconsole.log(add(1, 2));\nconsole.log(add(5, 7));`,
+            concept: "A single function can be run many times with different values — this is the essence of Code Reusability.",
+            realWorld: "Using the same key to open the door every day; you don't make a new key each time.",
+            breakdown: ["Define the function only once.", "Multiple calls with different values.",
+                "Save time and effort and reduce code size."
+            ],
+            mental: "Write the code once, then use it countless times.",
+            mistake: "Rewriting the same code in multiple places instead of creating one function.",
+            pro: "Whenever you see repeated code, immediately turn it into a function.",
+            challenge: "Call the add function 3 times with different values and print the results."
+        }, {
+            title: "11. Math Object 🧮",
+            level: "Beginner",
+            code: `console.log(Math.PI);`,
+            concept: "Math is a built-in object in JavaScript that provides a set of ready-to-use mathematical properties and functions like PI, square root, trigonometric functions, and more.",
+            realWorld: "A mathematics toolbox inside JavaScript — every tool is ready for immediate use.",
+            breakdown: ["Math is a built-in object.", "Contains functions and constants.", "Can be used directly without definition."
+            ],
+            mental: "A complete math library, everything you need is already there.",
+            mistake: "Writing 'math' in lowercase instead of 'Math' with a capital M.",
+            pro: "Take advantage of the ready-made functions in Math to save time and avoid reinventing the wheel.",
+            challenge: "Print Math.E (the natural constant)."
+        }, {
+            title: "12. Math.round() 🔵",
+            level: "Beginner",
+            code: `console.log(Math.round(4.6));`,
+            concept: "Math.round() rounds a decimal number to the nearest integer according to the standard rounding rule: .5 or more rounds up, less than .5 rounds down.",
+            realWorld: "Rounding a bill to the nearest pound for easier payment, or rounding a student's grade.",
+            breakdown: ["4.6 has a decimal part .6 which is greater than .5.", "Rounds up to 5.",
+                "Returns a clean integer without decimals."
+            ],
+            mental: "Natural rounding just like we learn in school: if the fraction is half or more, round up; otherwise, round down.",
+            mistake: "Expecting to always round down or always up — it depends on the decimal value.",
+            pro: "Very useful when displaying numbers to users in a rounded, easy-to-read format.",
+            challenge: "Try Math.round(4.4) and see the result."
+        }, {
+            title: "13. Math.round Examples",
+            level: "Beginner",
+            code: `console.log(Math.round(2.3));\nconsole.log(Math.round(2.8));`,
+            concept: "Numbers less than .5 round down to the smaller integer, while numbers .5 or greater round up to the larger integer.",
+            realWorld: "Rounding final exam grades: 84.4 becomes 84, and 84.5 becomes 85.",
+            breakdown: ["2.3: decimal .3 is less than .5 → rounds down to 2.", "2.8: decimal .8 is greater than .5 → rounds up to 3.",
+                "The rule is consistent and applies to all numbers."
+            ],
+            mental: "Look at the decimal part and decide based on its value: less than half goes down, half or more goes up.",
+            mistake: "Forgetting the 0.5 rule and expecting incorrect results.",
+            pro: "Test different cases to fully understand the function's behavior.",
+            challenge: "What does Math.round(7.5) give? Try it."
+        }, {
+            title: "14. Math.floor() ⬇️",
+            level: "Beginner",
+            code: `console.log(Math.floor(4.9));`,
+            concept: "Math.floor() always returns the smaller integer — it rounds down regardless of the decimal value, even if it's .999.",
+            realWorld: "Going down to the lower floor no matter how small the difference; if you're at floor 4.9, you're on floor 4.",
+            breakdown: ["Takes the number 4.9.", "Ignores the decimal completely.", "Returns the smaller integer: 4."],
+            mental: "floor means 'ground' — you always go down to the lower ground.",
+            mistake: "Confusing floor with round — each has different behavior.",
+            pro: "Very useful for calculating array indices or when you need integers without rounding.",
+            challenge: "Try Math.floor(8.1) and observe the result."
+        }, {
+            title: "15. Comparing round and floor",
+            level: "Beginner",
+            code: `console.log(Math.round(4.9));\nconsole.log(Math.floor(4.9));`,
+            concept: "round rounds to the nearest integer, while floor always rounds down without looking at the decimal value — this is a fundamental difference.",
+            realWorld: "One person chooses the nearest (round) and another always chooses the lower (floor) — each according to their need.",
+            breakdown: ["Math.round(4.9) = 5 (because .9 > .5).", "Math.floor(4.9) = 4 (always rounds down).",
+                "The difference is clear: one depends on value, the other is constant."
+            ],
+            mental: "Know your goal first: do you want natural rounding or forced rounding down?",
+            mistake: "Choosing the wrong function for your purpose.",
+            pro: "Understand clearly what result you want before choosing the appropriate function.",
+            challenge: "Compare round and floor for 4.2 and notice the difference."
+        }, {
+            title: "16. Math.max() 🏆",
+            level: "Intermediate",
+            code: `console.log(Math.max(3, 8, 2));`,
+            concept: "Math.max() returns the largest value among a set of numbers — very useful for comparisons.",
+            realWorld: "Selecting the highest grade in a class, or determining the winner of a competition.",
+            breakdown: ["Examines all values passed.", "Identifies the highest among them.", "Returns the maximum value."],
+            mental: "A competition to find the winner who got the highest number.",
+            mistake: "Sending an array directly without using the Spread Operator (...), as the function expects individual values.",
+            pro: "Great for quick comparisons and finding the maximum value.",
+            challenge: "Find the largest among 10, 50, and 30."
+        }, {
+            title: "17. Math.min() 🎯",
+            level: "Intermediate",
+            code: `console.log(Math.min(3, 8, 2));`,
+            concept: "Math.min() returns the smallest value among a set of numbers — the opposite of Math.max.",
+            realWorld: "Finding the lowest price among multiple offers, or the lowest temperature.",
+            breakdown: ["Examines all values.", "Selects the smallest among them.", "Returns the minimum value."],
+            mental: "Hunting for the lowest number among a group.",
+            mistake: "Confusing min with max and using the wrong function.",
+            pro: "Very useful for data analysis and finding minimum values.",
+            challenge: "Find the smallest among 7, 1, and 5."
+        }, {
+            title: "18. Using max Inside a Function",
+            level: "Intermediate",
+            code: `function biggest(a, b) {\n  return Math.max(a, b);\n}\nconsole.log(biggest(10, 25));`,
+            concept: "Math functions can be combined with custom functions to extend their capabilities and customize them as needed.",
+            realWorld: "A machine that uses an internal tool (Math.max) to make a decision, then returns the result.",
+            breakdown: ["Receive two values via parameters.", "Use Math.max to compare them.",
+                "Return the final result from the custom function."
+            ],
+            mental: "Functions work together — one function uses another to accomplish its task.",
+            mistake: "Manually rewriting comparison logic instead of using the ready-made Math.max.",
+            pro: "Leverage ready-made tools to save time and reduce errors.",
+            challenge: "Create a 'smallest' function that uses Math.min."
+        }, {
+            title: "19. Using min Inside a Function",
+            level: "Intermediate",
+            code: `function smallest(a, b) {\n  return Math.min(a, b);\n}\nconsole.log(smallest(10, 25));`,
+            concept: "Simplifying operations through ready-made functions makes code clearer and easier to understand.",
+            realWorld: "An assistant that finds the lowest value for you and returns it quickly.",
+            breakdown: ["Receive two values.", "Compare them using Math.min.", "Return the smallest."],
+            mental: "Simplify your work by using ready-made tools instead of writing complex logic.",
+            mistake: "Overcomplicating the solution when there's a simple ready-made alternative.",
+            pro: "Use the simplest possible solution, and prefer ready-made tools over manual coding.",
+            challenge: "Test the function with different numbers."
+        }, {
+            title: "20. Math.random() 🎲",
+            level: "Intermediate",
+            code: `console.log(Math.random());`,
+            concept: "Math.random() returns a random number between 0 (inclusive) and 1 (exclusive) — used in games and simulations.",
+            realWorld: "Rolling a digital dice, or randomly selecting a winner in a contest.",
+            breakdown: ["Generates a random value.", "The value changes each time.", "Within a fixed range from 0 to 1."],
+            mental: "Each run gives a new and different probability, like rolling a dice.",
+            mistake: "Expecting the same result every time — the function is inherently random.",
+            pro: "Very useful for games and applications that need an element of surprise.",
+            challenge: "Print the value 5 times and observe the variations."
+        }, {
+            title: "21. Larger Random Numbers",
+            level: "Intermediate",
+            code: `console.log(Math.random() * 10);`,
+            concept: "The range of random numbers can be expanded by multiplying the result — for example, multiplying by 10 gives numbers from 0 to 10.",
+            realWorld: "Expanding the selection range, like choosing a number from 0 to 100.",
+            breakdown: ["Generates a value between 0 and 1.", "Multiplies by 10 to get between 0 and 10.",
+                "The range becomes larger and wider."
+            ],
+            mental: "Multiplication expands the boundaries and gives you a wider range of numbers.",
+            mistake: "Forgetting to multiply, so numbers stay between 0 and 1 only.",
+            pro: "Change the multiplier according to the range you want.",
+            challenge: "Make the range from 0 to 100 by multiplying by 100."
+        }, {
+            title: "22. Random Integer",
+            level: "Intermediate",
+            code: `console.log(Math.floor(Math.random() * 10));`,
+            concept: "Combining Math.random with Math.floor produces random integers — this is the most common pattern.",
+            realWorld: "Selecting a random ticket number or a random item from a list.",
+            breakdown: ["Generate a random number between 0 and 1.", "Expand the range by multiplying.",
+                "Remove decimals using Math.floor."
+            ],
+            mental: "Three steps in sequence: generate, expand, floor.",
+            mistake: "Forgetting to use floor, so numbers remain decimal.",
+            pro: "This pattern is the gold standard for random integers.",
+            challenge: "Make the range from 0 to 19 by adjusting the multiplier."
+        }, {
+            title: "23. Numbers from 1 to 10",
+            level: "Intermediate",
+            code: `console.log(Math.floor(Math.random() * 10) + 1);`,
+            concept: "Adding 1 shifts the starting point from 0 to 1, making the range 1 to 10.",
+            realWorld: "A dice with faces from 1 to 10 instead of 0 to 9.",
+            breakdown: ["Generates a number between 0 and 9.", "Adding 1 makes it between 1 and 10.",
+                "The desired range is achieved."
+            ],
+            mental: "Shift the range forward by adding a fixed value.",
+            mistake: "Forgetting the +1 so numbers start from 0.",
+            pro: "Understand the start and end of the range you want to adjust the formula correctly.",
+            challenge: "Create a random number from 1 to 6 (for a dice)."
+        }, {
+            title: "24. Random Number Function",
+            level: "Intermediate",
+            code: `function getRandom() {\n  return Math.floor(Math.random() * 10) + 1;\n}\nconsole.log(getRandom());`,
+            concept: "Wrapping random number generation logic inside a function makes it easy to reuse anywhere.",
+            realWorld: "A ready-to-use number machine whenever you need a random number.",
+            breakdown: ["A ready function.", "Uses randomness.", "Returns a random integer."],
+            mental: "Reuse the logic easily through a ready-made function.",
+            mistake: "Writing the same random code everywhere instead of using a function.",
+            pro: "Convert repetitive operations into functions to save time and effort.",
+            challenge: "Modify the function so the maximum becomes 20 instead of 10."
+        }, {
+            title: "25. Adding Two Random Numbers",
+            level: "Intermediate",
+            code: `function getRandom() { return Math.floor(Math.random() * 10) + 1; }\nfunction randomSum() {\n  return getRandom() + getRandom();\n}\nconsole.log(randomSum());`,
+            concept: "Functions can call other functions, allowing you to build complex logic from small units.",
+            realWorld: "An employee who relies on other employees to complete a larger task.",
+            breakdown: ["Call getRandom to get the first number.", "Call getRandom to get the second number.",
+                "Add the two results and return the sum."
+            ],
+            mental: "Building layers of functions, each layer performs part of the task.",
+            mistake: "Forgetting return in the outer function, resulting in undefined.",
+            pro: "Break down logic into small parts, each in its own function.",
+            challenge: "Print the result of randomSum several times."
+        }, {
+            title: "26. Average Calculation Function",
+            level: "Intermediate",
+            code: `function average(a, b) {\n  return (a + b) / 2;\n}\nconsole.log(average(6, 10));`,
+            concept: "Functions are perfect for recurring formulas like calculating averages — write the formula once and use it with different values.",
+            realWorld: "Calculating the average of two grades in a subject.",
+            breakdown: ["Add the two numbers.", "Divide the sum by 2.", "Return the result."],
+            mental: "Clear and specific steps inside a single function.",
+            mistake: "Forgetting the parentheses in the division: (a + b) / 2.",
+            pro: "Write the formula clearly and use parentheses to specify operation priorities.",
+            challenge: "Add a third value to calculate the average of three numbers."
+        }, {
+            title: "27. Function to Round the Average",
+            level: "Intermediate",
+            code: `function average(a, b) {\n  return Math.round((a + b) / 2);\n}\nconsole.log(average(6, 11));`,
+            concept: "Combining calculation with rounding in one function gives a ready-to-use, easy-to-read result.",
+            realWorld: "Rounding grade averages to make them easier to evaluate.",
+            breakdown: ["Calculate the average first.", "Round the result using Math.round.",
+                "Return the rounded value."
+            ],
+            mental: "A chain of operations inside a single return.",
+            mistake: "Rounding numbers before calculating the average, giving an inaccurate result.",
+            pro: "Order operations correctly: calculate first, then round.",
+            challenge: "Use Math.floor instead of Math.round and observe the difference."
+        }, {
+            title: "28. Parameters with Math.max",
+            level: "Intermediate",
+            code: `function winner(a, b) {\n  return Math.max(a, b);\n}\nconsole.log(winner(15, 40));`,
+            concept: "Parameters make functions flexible and able to handle any values passed to them, rather than fixed values.",
+            realWorld: "Comparing scores of any two players — the function works with any numbers.",
+            breakdown: ["Receive two values.", "Compare them.", "Return the larger one."],
+            mental: "The function doesn't care about the values beforehand — it processes what's sent to it.",
+            mistake: "Fixing numbers inside the function, losing its flexibility.",
+            pro: "Make inputs dynamic through parameters to use the function in multiple contexts.",
+            challenge: "Add a third player and compare all three."
+        }, {
+            title: "29. Early Return",
+            level: "Intermediate",
+            code: `function test() {\n  return 5;\n  console.log("This will never print");\n}\nconsole.log(test());`,
+            concept: "After executing return, the function stops immediately and doesn't execute any code after it — this is important to avoid errors.",
+            realWorld: "Leaving a building ends the trip; you can't leave and then come back to finish other work.",
+            breakdown: ["Reaching return returns the value.", "Execution stops immediately.",
+                "Commands after return are ignored."
+            ],
+            mental: "return is the end point of the function — nothing after it executes.",
+            mistake: "Writing important code after return expecting it to execute.",
+            pro: "Place return in the right place to ensure required commands execute before exiting.",
+            challenge: "Test this by writing a function with return followed by console.log."
+        }, {
+            title: "30. Function to Find the Larger Value",
+            level: "Intermediate",
+            code: `function compare(a, b) {\n  return Math.max(a, b);\n}\nconsole.log(compare(9, 3));`,
+            concept: "Functions simplify decision-making and make code clearer and easier to understand.",
+            realWorld: "Choosing the winner in a race between two contestants.",
+            breakdown: ["Inputs: two values.", "Compare using Math.max.", "Return the winner."],
+            mental: "One clear and specific function, easy to understand and use.",
+            mistake: "Adding too many tasks to the same function, making it complex.",
+            pro: "Keep functions simple and have them do only one thing.",
+            challenge: "Modify the function to return the smaller value instead of the larger."
+        }, {
+            title: "31. Passing Function Results to Another Function",
+            level: "Advanced",
+            code: `console.log(Math.round(Math.random() * 10));`,
+            concept: "The result of one function can be passed directly as an argument to another function, allowing for compact and powerful code.",
+            realWorld: "A worker hands the product directly to the next worker on the production line.",
+            breakdown: ["Execute Math.random() first.", "Multiply the result by 10.",
+                "Pass the result to Math.round for rounding."
+            ],
+            mental: "A processing chain: each function handles the output of the previous one.",
+            mistake: "Being afraid of nesting functions — but Composition is a powerful programming technique.",
+            pro: "Take advantage of function composition to write compact and efficient code.",
+            challenge: "Use Math.floor instead of Math.round in the same composition."
+        }, {
+            title: "32. Dice Function",
+            level: "Advanced",
+            code: `function dice() {\n  return Math.floor(Math.random() * 6) + 1;\n}\nconsole.log(dice());`,
+            concept: "A practical application of randomness to simulate a real dice, with a precise understanding of the required range.",
+            realWorld: "Simulating a real dice with faces from 1 to 6.",
+            breakdown: ["Random between 0 and 0.999.", "Multiply by 6 gives 0-5.999.",
+                "Floor and +1 gives 1-6."
+            ],
+            mental: "Understanding the range is crucial for getting correct results.",
+            mistake: "Using 5 instead of 6 in the multiplication, giving an incorrect range.",
+            pro: "Test the results multiple times to verify the range is correct.",
+            challenge: "Create a 20-sided dice function (from 1 to 20)."
+        }, {
+            title: "33. Calculating the Highest Score",
+            level: "Advanced",
+            code: `function best(a, b, c) {\n  return Math.max(a, b, c);\n}\nconsole.log(best(70, 95, 88));`,
+            concept: "Using Math.max with multiple values to find the maximum easily.",
+            realWorld: "Selecting the highest scoring contestant among three competitors.",
+            breakdown: ["Receive three values.", "Compare them.", "Return the highest."],
+            mental: "All values enter the competition and only the highest comes out.",
+            mistake: "Forgetting to send one of the inputs or sending fewer.",
+            pro: "Use Math.max when you want to find the maximum value quickly.",
+            challenge: "Add a fourth value and expand the function."
+        }, {
+            title: "34. Calculating the Lowest Score",
+            level: "Advanced",
+            code: `function lowest(a, b, c) {\n  return Math.min(a, b, c);\n}\nconsole.log(lowest(70, 95, 88));`,
+            concept: "Finding the minimum easily using Math.min, which is exactly the opposite of Math.max.",
+            realWorld: "Finding the cheapest product among three offers.",
+            breakdown: ["Inputs: three values.", "Compare.", "Return the smallest."],
+            mental: "The exact opposite of Math.max — you search for the lowest.",
+            mistake: "Mistakenly using Math.max instead, giving the opposite result.",
+            pro: "Choose the right tool for the purpose: max for maximum, min for minimum.",
+            challenge: "Test the function with negative numbers."
+        }, {
+            title: "35. Sum of Three Numbers Function",
+            level: "Advanced",
+            code: `function sum3(a, b, c) {\n  return a + b + c;\n}\nconsole.log(sum3(10, 20, 30));`,
+            concept: "Creating custom functions for different calculations makes the program more organized and maintainable.",
+            realWorld: "Adding multiple purchases in a bill.",
+            breakdown: ["Three input values.", "Add them together.", "Return the sum."],
+            mental: "Functions simplify operations and make code more readable.",
+            mistake: "Forgetting one of the numbers or sending fewer parameters.",
+            pro: "Make function names clear and descriptive of what they do.",
+            challenge: "Create a sum4 function to add four numbers."
+        }, {
+            title: "36. Number Guessing Game",
+            level: "Advanced",
+            code: `let secret = Math.floor(Math.random() * 10) + 1;\nconsole.log("Secret number is:", secret);`,
+            concept: "Randomness is the foundation of many games, and can be used to create guessing games and puzzles.",
+            realWorld: "Choosing a secret number for a contest, and the player has to guess it.",
+            breakdown: ["Generate a random secret number.", "Hide it from the user in the real game.",
+                "Compare it with the user's guess later."
+            ],
+            mental: "Every game needs an internal state, and the secret number is part of that state.",
+            mistake: "Revealing the number to the user directly instead of hiding it.",
+            pro: "Use Math.random wisely in your interactive applications.",
+            challenge: "Change the range to 50 and make the game more challenging."
+        }, {
+            title: "37. Function Returning a Rounded Result",
+            level: "Advanced",
+            code: `function price(v) {\n  return Math.round(v);\n}\nconsole.log(price(49.7));`,
+            concept: "Returning values ready for display after processing, like rounding prices to look more professional.",
+            realWorld: "Rounding a product price or bill to be easier to read.",
+            breakdown: ["Receive the value.", "Round it using Math.round.", "Return the rounded value."],
+            mental: "Process then deliver: take the raw value and return it ready.",
+            mistake: "Modifying the original value unnecessarily, or using the wrong rounding function.",
+            pro: "Keep the function clear and focused on its purpose.",
+            challenge: "Use Math.floor instead of round and observe the difference."
+        }, {
+            title: "38. Combining Multiple Math Tools",
+            level: "Advanced",
+            code: `console.log(Math.max(5, Math.round(4.6)));`,
+            concept: "Math tools can be combined together in one expression, demonstrating the power of Composition.",
+            realWorld: "Using multiple tools from the toolbox to accomplish a complex task.",
+            breakdown: ["Math.round(4.6) executes first and gives 5.", "Math.max(5, 5) executes and gives 5.",
+                "The final result is printed."
+            ],
+            mental: "Results flow between functions as if on a production line.",
+            mistake: "Forgetting the order of parentheses or placing them incorrectly.",
+            pro: "Read the expression from the inside out to understand the execution sequence.",
+            challenge: "Use Math.min instead of Math.max in the same composition."
+        }, {
+            title: "39. Designing Small Functions",
+            level: "Advanced",
+            code: `function double(n) { return n * 2; }\nconsole.log(double(7));`,
+            concept: "Small functions that do one thing are the easiest to understand, test, and maintain — this is an important programming principle.",
+            realWorld: "Breaking a large project into small tasks, each employee performs a specific task.",
+            breakdown: ["Only one task: doubling the number.", "Clear and direct result.",
+                "Easy to test because the function is small and focused."
+            ],
+            mental: "Simplicity is power — small functions are less prone to errors.",
+            mistake: "Creating a huge function that does many things, making it complex.",
+            pro: "Make each function do one specific thing (Single Responsibility Principle).",
+            challenge: "Create a 'triple' function that multiplies a number by three."
+        }, {
+            title: "40. Final Project: Random Number Machine 🚀",
+            level: "Advanced",
+            code: `function randomScore() {\n  return Math.floor(Math.random() * 100) + 1;\n}\nconsole.log(randomScore());`,
+            concept: "Combining functions and Math to build real solutions, like generating random scores or points automatically in applications.",
+            realWorld: "Generating random test scores for practice, or generating points in a game.",
+            breakdown: ["Create a custom function.", "Use Math.random with multiplication, flooring, and offset.",
+                "Return the ready-to-use result."
+            ],
+            mental: "Functions organize logic and make it reusable, while Math provides the mathematical tools.",
+            mistake: "Forgetting the range boundaries or using incorrect values.",
+            pro: "Combine tools together to build complete, integrated projects.",
+            challenge: "Create a function that returns the higher of two random scores (use randomScore twice and compare)."
+        }];
+
+
+
+        // --- QUIZ DATA (FULLY TRANSLATED) ---
+        const quizData = [{
+            q: "What is a Function in JavaScript?",
+            opts: ["A block of code that can be reused", "A special type of variable only", "A tool to change page colors only",
+                "A way to delete data"
+            ],
+            ans: 0,
+            hint: "Functions group multiple commands in one place that can be called whenever needed."
+        }, {
+            q: "What keyword is used to create a function?",
+            opts: ["create", "func", "function", "define"],
+            ans: 2,
+            hint: "Most functions start with this keyword in JavaScript."
+        }, {
+            q: "What happens when you create a function but don't call it?",
+            opts: ["It executes immediately", "It runs only once", "It doesn't execute until called",
+                "It causes an error"
+            ],
+            ans: 2,
+            hint: "The function needs to be called to run; definition is not execution."
+        }, {
+            q: "What are Parameters?",
+            opts: ["Values returned from the function", "Variables that receive data inside the function",
+                "Types of programming errors", "Comments inside the code"
+            ],
+            ans: 1,
+            hint: "They are placed between parentheses when defining a function."
+        }, {
+            q: "What are Arguments?",
+            opts: ["Values passed when calling the function", "The function name", "Returned values",
+                "Global variables"
+            ],
+            ans: 0,
+            hint: "They are passed when the function is called."
+        }, {
+            q: "How many Parameters can a function have?",
+            opts: ["Only one", "Only two", "Virtually unlimited", "Only five"],
+            ans: 2,
+            hint: "You can add more than one parameter as needed."
+        }, {
+            q: "What does return do?",
+            opts: ["Stop the browser", "Return a value from the function", "Only print data",
+                "Create a new variable"
+            ],
+            ans: 1,
+            hint: "It sends the result back to the outside."
+        }, {
+            q: "What happens after return is executed inside a function?",
+            opts: ["Execution continues", "The function stops", "The code is rewritten", "The variable is deleted"],
+            ans: 1,
+            hint: "It's considered an exit point."
+        }, {
+            q: "Which one returns a value that can be stored?",
+            opts: ["console.log", "alert", "return", "prompt"],
+            ans: 2,
+            hint: "Used to get a result from a function."
+        }, {
+            q: "What does this function return when called with add(2,3): function add(a,b){ return a+b; }",
+            opts: ["5", "6", "23", "Error"],
+            ans: 0,
+            hint: "Simple addition: 2+3=5."
+        }, {
+            q: "What is the benefit of reusing functions?",
+            opts: ["Reduces code duplication", "Increases errors", "Slows the program", "Deletes variables"],
+            ans: 0,
+            hint: "Write once, use many times."
+        }, {
+            q: "What is the Math object?",
+            opts: ["An object for graphics", "A built-in math object", "An array", "A data type"],
+            ans: 1,
+            hint: "Contains ready-made mathematical tools."
+        }, {
+            q: "What does Math.round() do?",
+            opts: ["Rounds to the nearest integer", "Removes the number", "Converts text", "Finds the largest value"],
+            ans: 0,
+            hint: "Depends on the decimal value."
+        }, {
+            q: "What is the result of Math.round(4.7)?",
+            opts: ["4", "5", "6", "7"],
+            ans: 1,
+            hint: "Rounds to the nearest."
+        }, {
+            q: "What is the result of Math.round(4.2)?",
+            opts: ["4", "5", "3", "2"],
+            ans: 0,
+            hint: "The decimal part is less than 0.5."
+        }, {
+            q: "What does Math.floor() do?",
+            opts: ["Rounds up", "Finds the average", "Rounds down to the smaller integer", "Multiplication"],
+            ans: 2,
+            hint: "Imagine a floor under the number."
+        }, {
+            q: "What is the result of Math.floor(8.9)?",
+            opts: ["9", "8", "7", "10"],
+            ans: 1,
+            hint: "Always rounds down."
+        }, {
+            q: "What is the main difference between Math.round and Math.floor?",
+            opts: ["There is no difference", "round rounds and floor always rounds down",
+                "floor rounds up", "round removes the decimal"
+            ],
+            ans: 1,
+            hint: "One depends on the nearest value, the other is constant."
+        }, {
+            q: "What does Math.max() do?",
+            opts: ["Finds the average", "Finds the smallest value", "Finds the largest value", "Rounding"],
+            ans: 2,
+            hint: "Looks for the winner."
+        }, {
+            q: "What is the result of Math.max(2,8,5)?",
+            opts: ["2", "5", "8", "15"],
+            ans: 2,
+            hint: "Choose the largest among them."
+        }, {
+            q: "What does Math.min() do?",
+            opts: ["Finds the smallest value", "Finds the largest value", "Finds the average", "Removes decimals"],
+            ans: 0,
+            hint: "The opposite of Math.max."
+        }, {
+            q: "What is the result of Math.min(2,8,5)?",
+            opts: ["2", "5", "8", "15"],
+            ans: 0,
+            hint: "Find the smallest."
+        }, {
+            q: "What does Math.random() do?",
+            opts: ["Returns a random number", "Returns the largest number", "Rounding", "Addition"],
+            ans: 0,
+            hint: "Useful for games."
+        }, {
+            q: "What is the range of values produced by Math.random()?",
+            opts: ["From 1 to 10", "From 0 to 1", "From 1 to 100", "Any integer"],
+            ans: 1,
+            hint: "Includes 0 but does not include 1."
+        }, {
+            q: "How do you get a random number from 0 to 9?",
+            opts: ["Math.random(10)", "Math.floor(Math.random()*10)", "Math.round(10)", "Math.max(10)"],
+            ans: 1,
+            hint: "We need floor to remove decimals."
+        }, {
+            q: "How do you get a random number from 1 to 10?",
+            opts: ["Math.floor(Math.random()*10)+1", "Math.random()+10", "Math.max(1,10)", "Math.round(10)"],
+            ans: 0,
+            hint: "Add 1 at the end."
+        }, {
+            q: "Why do we use Math.floor with Math.random?",
+            opts: ["To remove decimals", "To increase speed only", "To print the number", "To delete the number"],
+            ans: 0,
+            hint: "To get integers."
+        }, {
+            q: "Which function is suitable for adding two numbers?",
+            opts: ["function sum(a,b){return a+b;}", "function sum(){console.log();}", "Math.max()",
+                "Math.random()"
+            ],
+            ans: 0,
+            hint: "You need return to output the result."
+        }, {
+            q: "What is the benefit of putting calculations inside functions?",
+            opts: ["Code organization", "Reduces rewriting", "Ease of use", "All of the above"],
+            ans: 3,
+            hint: "All answers are correct."
+        }, {
+            q: "Can a function call another function?",
+            opts: ["Yes", "No", "Only in browsers", "Only in Node.js"],
+            ans: 0,
+            hint: "This is very common."
+        }, {
+            q: "What is the result of Math.max(10,20)?",
+            opts: ["10", "20", "30", "0"],
+            ans: 1,
+            hint: "Choose the larger."
+        }, {
+            q: "What is the result of Math.min(10,20)?",
+            opts: ["10", "20", "30", "0"],
+            ans: 0,
+            hint: "Choose the smaller."
+        }, {
+            q: "What is the result of Math.floor(3.99)?",
+            opts: ["3", "4", "2", "5"],
+            ans: 0,
+            hint: "Always rounds down."
+        }, {
+            q: "What is the result of Math.round(3.5)?",
+            opts: ["3", "4", "5", "2"],
+            ans: 1,
+            hint: "0.5 or more rounds up."
+        }, {
+            q: "Which tool is best for randomly selecting a winner?",
+            opts: ["Math.random", "Math.min", "Math.max", "return"],
+            ans: 0,
+            hint: "We need randomness."
+        }, {
+            q: "What does 'reusing a function' mean?",
+            opts: ["Running it more than once", "Deleting it", "Only copying it", "Stopping it"],
+            ans: 0,
+            hint: "The function can be called many times."
+        }, {
+            q: "What is the best description of a function?",
+            opts: ["A container of executable code", "A browser", "A database", "A CSS file"],
+            ans: 0,
+            hint: "It groups specific logic together."
+        }, {
+            q: "Where are Parameters placed?",
+            opts: ["Between the function parentheses", "Inside comments", "After return", "Only inside console.log"],
+            ans: 0,
+            hint: "When defining the function."
+        }, {
+            q: "Can a function return a string?",
+            opts: ["Yes", "No"],
+            ans: 0,
+            hint: "return is not limited to numbers."
+        }, {
+            q: "Can a function return a number?",
+            opts: ["Yes", "No"],
+            ans: 0,
+            hint: "Numbers are one of the most common uses."
+        }, {
+            q: "What does Math.floor(Math.random()*6)+1 typically return?",
+            opts: ["A number from 1 to 6", "A number from 0 to 100", "A fixed number", "A string"],
+            ans: 0,
+            hint: "It simulates a dice roll."
+        }, {
+            q: "Which function is used to round a bill to the nearest integer?",
+            opts: ["Math.round", "Math.random", "Math.max", "Math.min"],
+            ans: 0,
+            hint: "Natural rounding."
+        }, {
+            q: "Which function is used to find the lowest price?",
+            opts: ["Math.min", "Math.max", "Math.round", "Math.random"],
+            ans: 0,
+            hint: "We're looking for the cheapest."
+        }, {
+            q: "Which function is used to find the highest score?",
+            opts: ["Math.max", "Math.min", "Math.floor", "Math.random"],
+            ans: 0,
+            hint: "We're looking for the highest."
+        }, {
+            q: "What is the importance of return in functions?",
+            opts: ["Sending the result back out", "Stopping the internet", "Creating a browser", "Deleting data"],
+            ans: 0,
+            hint: "It delivers the result."
+        }, {
+            q: "Can a return value be stored in a variable?",
+            opts: ["Yes", "No"],
+            ans: 0,
+            hint: "This is a common usage."
+        }, {
+            q: "What is the result of const x = Math.round(7.8)?",
+            opts: ["7", "8", "9", "6"],
+            ans: 1,
+            hint: "Closest to 8."
+        }, {
+            q: "What is the result of const x = Math.floor(7.8)?",
+            opts: ["7", "8", "9", "6"],
+            ans: 0,
+            hint: "Round down."
+        }, {
+            q: "Which concept allows sending different data to the same function?",
+            opts: ["Parameters", "Comments", "Loops", "Arrays"],
+            ans: 0,
+            hint: "Parameters make the function flexible."
+        }, {
+            q: "What is the ultimate goal of using functions?",
+            opts: ["Organize code and reuse it", "Slow down the program", "Increase file size",
+                "Delete variables"
+            ],
+            ans: 0,
+            hint: "One of the most important programming principles."
+        }];
+
+        // --- PAGE LOGIC (UNCHANGED, FULLY FUNCTIONAL) ---
+        let currentLessonIndex = 0;
+        let currentQuizIndex = 0;
+        let studentAnswers = new Array(quizData.length).fill(null);
+        let studentName = "";
+        let quizTimer = null;
+        let timeLeft = 3600;
+
+        function loadLesson(index) {
+            const lesson = lessonsData[index];
+            document.getElementById('lesson-progress').innerText = `Lesson ${index + 1} of ${lessonsData.length}`;
+
+            let html = `
+                <h3>${lesson.title}</h3>
+                <span class="badge" style="background-color: #2ea44f; color: #fff;">Level: ${lesson.level}</span>
+                
+                <p style="margin-top:15px;"><b>💡 Core Programming Concept:</b> ${lesson.concept}</p>
+                <div class="info-block"><b>🌍 Real-World Example:</b> ${lesson.realWorld}</div>
+                
+                <div class="editor-container">
+                    <div class="editor-header">
+                        <span>💻 Mr. Robot Interactive Code Playground</span>
+                        <button class="btn btn-check" style="padding:4px 10px; font-size:0.8rem; margin:0;" onclick="runLessonCode(${index})">Run & Test Code ⚡</button>
+                    </div>
+                    <textarea id="code-editor-${index}" class="code-editor">${lesson.code}</textarea>
+                    <div class="console-output">
+                        <div class="console-title">🖥️ Console Output:</div>
+                        <div id="console-output-${index}">Press Run to see live output...</div>
+                    </div>
+                </div>
+
+                <h4>📝 Step-by-Step Code Breakdown:</h4>
+                <ul class="breakdown-list">
+                    ${lesson.breakdown.map(item => `<li>${item}</li>`).join('')}
+                </ul>
+
+                <div class="info-block challenge"><b>🤖 Engineer Andrew's Challenge:</b> ${lesson.challenge}</div>
+                <div class="info-block mistake"><b>⚠️ Common Mistake to Avoid:</b> ${lesson.mistake}</div>
+                <p style="color: var(--accent-color);"><b>🎯 Pro-Tip:</b> ${lesson.pro}</p>
+            `;
+
+            document.getElementById('lesson-content-area').innerHTML = html;
+            document.getElementById('prev-lesson-btn').disabled = (index === 0);
+            document.getElementById('next-lesson-btn').disabled = (index === lessonsData.length - 1);
+        }
+
+        function runLessonCode(index) {
+            const editor = document.getElementById(`code-editor-${index}`);
+            const outputDiv = document.getElementById(`console-output-${index}`);
+            const userCode = editor.value;
+
+            let logs = [];
+            const originalLog = console.log;
+
+            console.log = function (...args) {
+                logs.push(args.map(arg => {
+                    if (typeof arg === 'object' && arg !== null) {
+                        return JSON.stringify(arg);
+                    }
+                    return String(arg);
+                }).join(' '));
+            };
+
+            try {
+                eval(userCode);
+                if (logs.length === 0) {
+                    outputDiv.innerHTML = "<span style='color:var(--warning-color);'>Code ran successfully but no output to display. Add console.log() to see results!</span>";
+                } else {
+                    outputDiv.innerHTML = logs.join('\n');
+                }
+                outputDiv.style.color = "#58a6ff";
+            } catch (err) {
+                outputDiv.innerHTML = "❌ Error in your code:\n" + err.message;
+                outputDiv.style.color = "var(--danger-color)";
+            } finally {
+                console.log = originalLog;
+            }
+        }
+
+        function navigateLesson(direction) {
+            currentLessonIndex += direction;
+            if (currentLessonIndex >= 0 && currentLessonIndex < lessonsData.length) {
+                loadLesson(currentLessonIndex);
+            }
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name-input').value.trim();
+            if (nameInput === "") {
+                alert("Please enter your full name to start the quiz and generate your report! 🚀");
+                return;
+            }
+            studentName = nameInput;
+            document.getElementById('quiz-setup').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            document.getElementById('timer-box').style.display = 'block';
+
+            startTimer();
+            loadQuizQuestion(currentQuizIndex);
+        }
+
+        function startTimer() {
+            quizTimer = setInterval(function () {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById('timer-display').innerText =
+                    (mins < 10 ? "0" + mins : mins) + ":" + (secs < 10 ? "0" + secs : secs);
+
+                if (timeLeft <= 0) {
+                    clearInterval(quizTimer);
+                    alert("Time's up! Your current answers will be submitted for evaluation.");
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuizQuestion(index) {
+            const qData = quizData[index];
+            document.getElementById('quiz-progress').innerText = `Question ${index + 1} of ${quizData.length}`;
+            document.getElementById('question-title').innerText = `Current Question (${index + 1}):`;
+
+            let html = `
+                <div style="font-size: 1.2rem; margin-bottom: 20px; font-weight: bold; white-space: pre-wrap; line-height:1.6; color:#ffd700;">${qData.q}</div>
+                
+                <div class="interactive-tab">
+                    <div class="interactive-tab-header" onclick="this.parentElement.classList.toggle('active')">💡 Click here for a hint from Engineer Andrew</div>
+                    <div class="interactive-tab-content">${qData.hint}</div>
+                </div>
+
+                <ul class="options-list">
+                    ${qData.opts.map((opt, oIdx) => `
+                        <li class="option-item" id="opt-item-${oIdx}" onclick="selectOption(${oIdx})">
+                            <input type="radio" name="quiz-opt" id="opt-${oIdx}" value="${oIdx}" ${studentAnswers[index] === oIdx ? 'checked' : ''}>
+                            <label for="opt-${oIdx}" style="cursor:pointer; width:100%; display:block;">${opt}</label>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+
+            document.getElementById('dynamic-quiz-area').innerHTML = html;
+            document.getElementById('feedback-area').innerHTML = "";
+
+            document.getElementById('prev-quiz-btn').disabled = (index === 0);
+            document.getElementById('next-quiz-btn').disabled = (index === quizData.length - 1);
+        }
+
+        function selectOption(optIdx) {
+            document.getElementById(`opt-${optIdx}`).checked = true;
+            studentAnswers[currentQuizIndex] = optIdx;
+        }
+
+        function checkCurrentAnswer() {
+            const selected = studentAnswers[currentQuizIndex];
+            if (selected === null) {
+                document.getElementById('feedback-area').innerHTML = `<p class="feedback-msg" style="color: var(--warning-color);">⚠️ Please select an answer first!</p>`;
+                return;
+            }
+
+            const correctAns = quizData[currentQuizIndex].ans;
+
+            for (let i = 0; i < quizData[currentQuizIndex].opts.length; i++) {
+                const item = document.getElementById(`opt-item-${i}`);
+                if (item) {
+                    item.classList.remove('correct', 'wrong');
+                    if (i === correctAns) item.classList.add('correct');
+                    else if (i === selected) item.classList.add('wrong');
+                }
+            }
+
+            if (selected === correctAns) {
+                document.getElementById('feedback-area').innerHTML = `<p class="feedback-msg" style="color: var(--success-color);">🎉 Excellent! Correct answer, Mr. Robot genius! Keep going!</p>`;
+            } else {
+                document.getElementById('feedback-area').innerHTML = `<p class="feedback-msg" style="color: var(--danger-color);">❌ Not quite right. Review the hint above and try again with confidence!</p>`;
+            }
+        }
+
+        function navigateQuiz(direction) {
+            currentQuizIndex += direction;
+            if (currentQuizIndex >= 0 && currentQuizIndex < quizData.length) {
+                loadQuizQuestion(currentQuizIndex);
+            }
+        }
+
+        function submitQuiz() {
+            let unanswered = 0;
+            studentAnswers.forEach(ans => { if (ans === null) unanswered++; });
+
+            if (unanswered > 0) {
+                if (!confirm(`Warning! You have ${unanswered} unanswered questions. Do you want to submit anyway?`)) {
+                    return;
+                }
+            }
+
+            clearInterval(quizTimer);
+            document.getElementById('timer-box').style.display = 'none';
+
+            let finalScore = 0;
+            let totalQuestions = quizData.length;
+
+            quizData.forEach((quiz, index) => {
+                if (studentAnswers[index] === quiz.ans) {
+                    finalScore++;
+                }
+            });
+
+            let percentage = Math.round((finalScore / totalQuestions) * 100);
+
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('result-container').style.display = 'block';
+            document.getElementById('score-summary').innerHTML = `You answered <b>${finalScore}</b> out of <b>${totalQuestions}</b> questions correctly with a success rate of <b>${percentage}%</b>.`;
+
+            document.getElementById('cert-name').innerText = studentName;
+            document.getElementById('cert-score').innerText = `Score: ${percentage}%`;
+        }
+
+        function shareToWhatsApp() {
+            const targetPhone = "201555772562";
+            const currentScore = document.getElementById('cert-score').innerText.split(': ')[1];
+            const message = `Hello Engineer Andrew, I am the student: ${studentName}.\nThis is my assignment report (session 4) and I have passed with a score of ${currentScore}! 🎉🤖`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${targetPhone}&text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        window.onload = function () {
+            loadLesson(currentLessonIndex);
+        };
+    </script>
+</body>
+
+</html>
